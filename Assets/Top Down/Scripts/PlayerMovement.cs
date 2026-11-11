@@ -7,27 +7,42 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-public class PlayerMovement : MonoBehaviour
+public class Player : MonoBehaviour
 {
     //Just a super simple movement script
     //We've done this before, so I won't comment it
     
-    public static PlayerMovement Player;
+    public static Player Me;
     
     public Rigidbody2D RB;
     public float Speed = 5;
     public ProjectileController BulletPrefab;
-
+    public int Level;
+    public MonsterController Enemy;
+    public float ToNextLevel;
+    public float Exp = 0;
+    public float Health = 2;
     private void Awake()
     {
         //The one thing I do that's a little fancy is
           //I record the player to a static variable
           //so they're easy to find
-        Player = this;
+        Me = this;
+        Enemy = GameObject.FindFirstObjectByType<MonsterController>();
+        Exp = Enemy.Deaths;
     }
 
     void Update()
     {
+        if (Health == 0)
+        {
+            SceneManager.LoadScene("You Lose");
+        }
+        ToNextLevel = Level * 5;
+        if(Exp == ToNextLevel)
+        {
+            levelup();
+        };
         //You've seen this movement code before
         Vector2 vel = Vector2.zero;
         if (Keyboard.current.dKey.isPressed)
@@ -68,8 +83,11 @@ public class PlayerMovement : MonoBehaviour
         //If I walk into a monster or other hazard. . .
         if (other.gameObject.CompareTag("Hazard"))
         {
-            //Lose the game!
-            SceneManager.LoadScene("You Lose");
+            Health = Health - 1;
         }
+    }
+    void levelup()
+    {
+        Health = Health + 2;
     }
 }

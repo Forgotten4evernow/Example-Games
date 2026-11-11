@@ -5,17 +5,17 @@ using UnityEngine;
 public class MonsterController : MonoBehaviour
 {
     //They need to know the player exists to chase them
-    public PlayerMovement Target;
+    public Player Target;
     //How fast do I move?
     public float Speed = 4;
 
     //My rigidbody
     public Rigidbody2D RB;
-    
+    public int Deaths; 
     void Start()
     {
         //If I don't have the player assigned, use their static variable to find them
-        if(Target == null) Target = PlayerMovement.Player;
+        if(Target == null) Target = Player.Me;
     }
 
     void Update()
@@ -35,6 +35,8 @@ public class MonsterController : MonoBehaviour
     public void GetShot()
     {
         //Be destroyed
-        Destroy(gameObject);
+        transform.position = new Vector3 (0,0,0); 
+        Deaths = + 1;
+        Update();
     }
 }
