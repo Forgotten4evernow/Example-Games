@@ -129,7 +129,10 @@ public class PlayerScript : MonoBehaviour
             RB.AddForce(vel,ForceMode2D.Impulse);
         }
     }
-
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        OnGround = true;
+    }
     private void OnCollisionExit2D(Collision2D other)
     {
         //If I stop touching something solid, mark me as not being on the ground

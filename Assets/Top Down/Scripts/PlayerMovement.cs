@@ -17,7 +17,7 @@ public class Player : MonoBehaviour
     public Rigidbody2D RB;
     public float Speed = 5;
     public ProjectileController BulletPrefab;
-    public int Level;
+    public float Level = 1;
     public MonsterController Enemy;
     public float ToNextLevel;
     public float Exp = 0;
@@ -34,6 +34,8 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        Exp = Enemy.Deaths;
+        ToNextLevel = Level * 5;
         if (Health == 0)
         {
             SceneManager.LoadScene("You Lose");
@@ -42,6 +44,7 @@ public class Player : MonoBehaviour
         if(Exp == ToNextLevel)
         {
             levelup();
+            Level = Level + 1;
         };
         //You've seen this movement code before
         Vector2 vel = Vector2.zero;
@@ -81,10 +84,25 @@ public class Player : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D other)
     {
         //If I walk into a monster or other hazard. . .
-        if (other.gameObject.CompareTag("Hazard"))
+        void Gethurt()
         {
-            Health = Health - 1;
+            if (other.gameObject.CompareTag("Hazard"))
+            {
+                Health = Health - 1;
+            }
         }
+        Gethurt();
+    }
+    private void OnCollisionStay2D(Collision2D other)
+    {
+        void Gethurt()
+        {
+            if(other.gameObject.CompareTag("Hazard"))
+            {
+                Health = Health - 1;
+            }
+        }
+        Gethurt();
     }
     void levelup()
     {
