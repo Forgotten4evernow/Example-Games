@@ -40,22 +40,26 @@ public class Player : MonoBehaviour
         {
             SceneManager.LoadScene("You Lose");
         }
-        ToNextLevel = Level * 5;
         if(Exp == ToNextLevel)
         {
             levelup();
-            Level = Level + 1;
         };
-        //You've seen this movement code before
-        Vector2 vel = Vector2.zero;
-        if (Keyboard.current.dKey.isPressed)
-            vel.x = Speed;
-        else if (Keyboard.current.aKey.isPressed)
-            vel.x = -Speed;
-        if (Keyboard.current.wKey.isPressed)
-            vel.y = Speed;
-        else if (Keyboard.current.sKey.isPressed)
-            vel.y = -Speed;
+        if( Level >= 100)
+        {
+            Level = 100;
+        }
+
+        Vector2 vel = Direction();
+
+        if (Level >= 5)
+        {
+            SceneManager.LoadScene("Sprint Unlock");
+            if (Keyboard.current.shiftKey.isPressed)
+            {
+                vel = Direction() * 2f;
+            }
+
+        }
         RB.linearVelocity = vel;
         
         //If I click, shoot!
@@ -70,6 +74,23 @@ public class Player : MonoBehaviour
             Instantiate(BulletPrefab, transform.position, Quaternion.Euler(0, 0, angle));
         }
     }
+
+    public Vector2 Direction()
+    {
+        //You've seen this movement code before
+        Vector2 vel = Vector2.zero;
+        if (Keyboard.current.rightArrowKey.isPressed)
+            vel.x = Speed;
+        else if (Keyboard.current.leftArrowKey.isPressed)
+            vel.x = -Speed;
+        if (Keyboard.current.upArrowKey.isPressed)
+            vel.y = Speed;
+        else if (Keyboard.current.downArrowKey.isPressed)
+            vel.y = -Speed;
+        return vel;
+    }
+
+
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -106,6 +127,12 @@ public class Player : MonoBehaviour
     }
     void levelup()
     {
-        Health = Health + 2;
+        Health = 2 * Level;
+        Level = Level + 1;
     }
+
+    //public float levelUp(float amount)
+    //{
+    //    return Level += amount;
+    //}
 }

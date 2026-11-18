@@ -36,7 +36,6 @@ public class MonsterController : MonoBehaviour
     {
         //Be destroyed
         transform.position = new Vector3 (0,0,0); 
-        Deaths = + 1;
-        Update();
+        Deaths = Deaths + 1;
     }
 }
