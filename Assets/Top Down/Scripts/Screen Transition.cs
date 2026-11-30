@@ -19,7 +19,7 @@ public class ScreenTransition : MonoBehaviour
     {
         if (Keyboard.current.spaceKey.isPressed)
         {
-            SceneManager.LoadScene("Top Down Shooter");
+            SceneManager.LoadScene("TopDownShooter");
         } 
     }
 }

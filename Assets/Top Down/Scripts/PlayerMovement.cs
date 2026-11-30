@@ -13,7 +13,7 @@ public class Player : MonoBehaviour
     //We've done this before, so I won't comment it
     
     public static Player Me;
-    
+    public SpriteRenderer I;
     public Rigidbody2D RB;
     public float Speed = 5;
     public ProjectileController BulletPrefab;
@@ -22,6 +22,8 @@ public class Player : MonoBehaviour
     public float ToNextLevel;
     public float Exp = 0;
     public float Health = 2;
+    public float time = 2;
+    public bool thereisTime = false;
     private void Awake()
     {
         //The one thing I do that's a little fancy is
@@ -43,7 +45,7 @@ public class Player : MonoBehaviour
         if(Exp == ToNextLevel)
         {
             levelup();
-        };
+        }
         if( Level >= 100)
         {
             Level = 100;
@@ -129,10 +131,28 @@ public class Player : MonoBehaviour
     {
         Health = 2 * Level;
         Level = Level + 1;
+        I.color = new Color(0,0,255);
+        Timer();
+        I.color = new Color(255, 255, 255);
     }
 
     //public float levelUp(float amount)
     //{
     //    return Level += amount;
     //}
+    void Timer()
+    {
+        thereisTime = true;
+        if (thereisTime)
+        {
+           if(time >= 0)
+            {
+                time -= Time.deltaTime;
+            }
+            else
+            {
+                thereisTime = false;
+            }
+        }
+    }
 }
