@@ -23,6 +23,7 @@ public class Player : MonoBehaviour
     public float Exp = 0;
     public float Health = 2;
     public float time = 2;
+    public float Exit = 0;
     public bool thereisTime = false;
     private void Awake()
     {
@@ -32,6 +33,7 @@ public class Player : MonoBehaviour
         Me = this;
         Enemy = GameObject.FindFirstObjectByType<MonsterController>();
         Exp = Enemy.Deaths;
+        transform.position = new Vector3(UnityEngine.Random.Range(-5f, 5f), UnityEngine.Random.Range(-5f, 5f), 0f);
     }
 
     void Update()
@@ -100,7 +102,12 @@ public class Player : MonoBehaviour
         if (other.gameObject.CompareTag("Exit"))
         {
             //Win the game!
-            SceneManager.LoadScene("You Win");
+            transform.position = new Vector3(UnityEngine.Random.Range(-5f, 5f),UnityEngine.Random.Range(-5f, 5f), 0f);
+            Exit = Exit + 1;
+            if (Exit == 5)
+            {
+                SceneManager.LoadScene("You Win");
+            }
         }
     }
 
@@ -140,7 +147,7 @@ public class Player : MonoBehaviour
     //{
     //    return Level += amount;
     //}
-    void Timer()
+   void Timer()
     {
         thereisTime = true;
         if (thereisTime)
