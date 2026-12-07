@@ -828,8 +828,12 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 378888512}
     - target: {fileID: 6948083854244224699, guid: 247a749338217b54984bd35d9e42a1f1, type: 3}
+      propertyPath: brickArrayBounds.x
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6948083854244224699, guid: 247a749338217b54984bd35d9e42a1f1, type: 3}
       propertyPath: brickArrayBounds.y
-      value: 2
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6948083854244224699, guid: 247a749338217b54984bd35d9e42a1f1, type: 3}
       propertyPath: brickArrayPadding.x
@@ -838,6 +842,10 @@ PrefabInstance:
     - target: {fileID: 6948083854244224699, guid: 247a749338217b54984bd35d9e42a1f1, type: 3}
       propertyPath: brickArrayPadding.y
       value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6948083854244224699, guid: 247a749338217b54984bd35d9e42a1f1, type: 3}
+      propertyPath: AllBricks.Array.size
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 7785747226634917412, guid: 247a749338217b54984bd35d9e42a1f1, type: 3}
       propertyPath: m_LocalPosition.x

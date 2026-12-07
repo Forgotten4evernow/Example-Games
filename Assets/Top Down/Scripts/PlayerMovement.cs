@@ -7,12 +7,13 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-public class Player : MonoBehaviour
+public class PlayerMovement : MonoBehaviour
 {
     //Just a super simple movement script
     //We've done this before, so I won't comment it
     
-    public static Player Me;
+    public static PlayerMovement Me;
+
     public SpriteRenderer I;
     public Rigidbody2D RB;
     public float Speed = 5;
@@ -25,21 +26,35 @@ public class Player : MonoBehaviour
     public float time = 2;
     public float Exit = 0;
     public bool thereisTime = false;
+   // public SceneAsset screen;
     private void Awake()
     {
         //The one thing I do that's a little fancy is
-          //I record the player to a static variable
-          //so they're easy to find
-        Me = this;
+        //I record the player to a static variable
+        //so they're easy to find
+
+        if (Me == null) 
+        {
+            Debug.Log("register player");
+            Me = this; 
+        }
+        else { Destroy(this); }
+
+        Debug.Log("player initialized on frame: " + Time.frameCount);
+
+
         Enemy = GameObject.FindFirstObjectByType<MonsterController>();
         Exp = Enemy.Deaths;
         transform.position = new Vector3(UnityEngine.Random.Range(-5f, 5f), UnityEngine.Random.Range(-5f, 5f), 0f);
+        // screen = SceneAsset.FindFirstObjectByType<ScreenTransition>();
+        DontDestroyOnLoad(this);
+      
     }
 
     void Update()
     {
         Exp = Enemy.Deaths;
-        ToNextLevel = Level * 5;
+        ToNextLevel = Level * 1;
         if (Health == 0)
         {
             SceneManager.LoadScene("You Lose");
@@ -57,12 +72,14 @@ public class Player : MonoBehaviour
 
         if (Level >= 5)
         {
-            SceneManager.LoadScene("Sprint Unlock");
             if (Keyboard.current.shiftKey.isPressed)
             {
                 vel = Direction() * 2f;
             }
-
+        }
+        if (Level == 5)
+        {
+          SceneManager.LoadScene("Sprint Unlock");
         }
         RB.linearVelocity = vel;
         
@@ -83,13 +100,13 @@ public class Player : MonoBehaviour
     {
         //You've seen this movement code before
         Vector2 vel = Vector2.zero;
-        if (Keyboard.current.rightArrowKey.isPressed)
+        if (Keyboard.current.dKey.isPressed)
             vel.x = Speed;
-        else if (Keyboard.current.leftArrowKey.isPressed)
+        else if (Keyboard.current.aKey.isPressed)
             vel.x = -Speed;
-        if (Keyboard.current.upArrowKey.isPressed)
+        if (Keyboard.current.wKey.isPressed)
             vel.y = Speed;
-        else if (Keyboard.current.downArrowKey.isPressed)
+        else if (Keyboard.current.sKey.isPressed)
             vel.y = -Speed;
         return vel;
     }
@@ -123,17 +140,17 @@ public class Player : MonoBehaviour
         }
         Gethurt();
     }
-    private void OnCollisionStay2D(Collision2D other)
-    {
-        void Gethurt()
-        {
-            if(other.gameObject.CompareTag("Hazard"))
-            {
-                Health = Health - 1;
-            }
-        }
-        Gethurt();
-    }
+  //  private void OnCollisionStay2D(Collision2D other)
+    //{
+      //  void Gethurt()
+        //{
+          //  if(other.gameObject.CompareTag("Hazard"))
+            //{
+              //  Health = Health - 1;
+            //}
+        //}
+        //Gethurt();
+    //}
     void levelup()
     {
         Health = 2 * Level;

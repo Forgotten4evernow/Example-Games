@@ -5,7 +5,7 @@ using UnityEngine;
 public class MonsterController : MonoBehaviour
 {
     //They need to know the player exists to chase them
-    public Player Target;
+    public PlayerMovement Target;
     //How fast do I move?
     public float Speed = 4;
     public ExitController Exit;
@@ -17,7 +17,7 @@ public class MonsterController : MonoBehaviour
     {
         transform.position = new Vector3(Random.Range(-5f, 5f), Random.Range(-5f, 5f), 0f);
         //If I don't have the player assigned, use their static variable to find them
-        if(Target == null) Target = Player.Me;
+        if(Target == null) Target = PlayerMovement.Me;
     }
 
     void Update()

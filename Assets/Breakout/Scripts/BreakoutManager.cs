@@ -16,7 +16,6 @@ public class BreakoutManager : MonoBehaviour
     
     //The brick prefab
     public BrickController BrickPrefab;
-    
     //I keep a list of all bricks that exist
     public List<BrickController> AllBricks;
     [Header("brick array vars")]
@@ -24,7 +23,7 @@ public class BreakoutManager : MonoBehaviour
     public Vector2 brickArrayPadding = Vector2.zero;
     public Transform leftwall, rightwall, topwall;
     void Start()
-    {
+    {   
         //I need to register myself as 'the' BreakoutManager
         BreakoutManager.Me = this;
         float xLength = Mathf.Abs(leftwall.position.x - rightwall.position.x);

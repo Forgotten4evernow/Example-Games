@@ -9,7 +9,7 @@ public class ProjectileController : MonoBehaviour
     public Rigidbody2D RB;
     //How fast I should fly
     public float Speed = 10;
-    public Player Spawner;
+    public PlayerMovement Spawner;
     private void Update()
     {
         //Just go flying in the direction I'm facing!
