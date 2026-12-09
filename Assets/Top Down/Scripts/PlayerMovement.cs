@@ -6,6 +6,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -23,9 +24,11 @@ public class PlayerMovement : MonoBehaviour
     public float ToNextLevel;
     public float Exp = 0;
     public float Health = 2;
-    public float time = 2;
+    public float time = 5;
     public float Exit = 0;
     public bool thereisTime = false;
+    
+    
    // public SceneAsset screen;
     private void Awake()
     {
@@ -52,7 +55,7 @@ public class PlayerMovement : MonoBehaviour
     }
 
     void Update()
-    {
+    {  
         Exp = Enemy.Deaths;
         ToNextLevel = Level * 1;
         if (Health == 0)
@@ -67,7 +70,11 @@ public class PlayerMovement : MonoBehaviour
         {
             Level = 100;
         }
-
+    
+       // {
+         //   Enemy = null;
+           // Exp = 5;
+        //}
         Vector2 vel = Direction();
 
         if (Level >= 5)
@@ -77,9 +84,9 @@ public class PlayerMovement : MonoBehaviour
                 vel = Direction() * 2f;
             }
         }
-        if (Level == 5)
+      //  if (Level == 5)
         {
-          SceneManager.LoadScene("Sprint Unlock");
+        //  SceneManager.LoadScene("Sprint Unlock");
         }
         RB.linearVelocity = vel;
         
@@ -140,17 +147,17 @@ public class PlayerMovement : MonoBehaviour
         }
         Gethurt();
     }
-  //  private void OnCollisionStay2D(Collision2D other)
-    //{
-      //  void Gethurt()
-        //{
-          //  if(other.gameObject.CompareTag("Hazard"))
-            //{
-              //  Health = Health - 1;
-            //}
-        //}
-        //Gethurt();
-    //}
+   private void OnCollisionStay2D(Collision2D other)
+    {
+        void Gethurt()
+        {
+            if(other.gameObject.CompareTag("Hazard"))
+            {
+                Health = Health - 1;
+            }
+        }
+        Gethurt();
+    }
     void levelup()
     {
         Health = 2 * Level;
